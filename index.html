@@ -237,7 +237,7 @@
     .catalog-header > p { color: var(--muted); line-height: 1.55; margin-bottom: .16rem; }
     .products {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr));
       gap: clamp(var(--space-3), 1.8vw, var(--space-4));
     }
     .card {
@@ -261,7 +261,14 @@
     .card-media img { width: 100%; height: 100%; object-fit: cover; }
     .card-media-box { background: radial-gradient(ellipse at 45% 35%, #f4f7ff, #d9e3fa); }
     .card-media-box img { object-fit: contain; padding: var(--space-2); mix-blend-mode: multiply; filter: contrast(1.12); }
-    .card-media-phone img { object-position: center 40%; }
+    .card-media-phone img { object-fit: contain; padding: var(--space-3); mix-blend-mode: multiply; }
+    .card-media-subscription {
+      display: grid;
+      place-items: center;
+      color: var(--lime);
+      background: radial-gradient(ellipse at 76% 91%, #3b52a5, transparent 72%), var(--navy);
+    }
+    .card-media-subscription svg { width: 8rem; max-width: 58%; height: auto; }
     .card-media-watch img { object-position: center 48%; }
     .card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: var(--space-4); }
     .card h3 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); letter-spacing: -.055em; line-height: 1.1; }
@@ -302,6 +309,7 @@
 
     @media (max-width: 60rem) {
       .hero h1 { font-size: clamp(3.35rem, 8.1vw, 5rem); }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .card-body { padding: var(--space-3); }
     }
     @media (max-width: 47.5rem) {
@@ -319,8 +327,6 @@
       .product-figure { aspect-ratio: 1.45; }
       .catalog-header { display: block; margin-bottom: var(--space-4); }
       .catalog-header > p { margin-top: var(--space-2); }
-      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .card:first-child { grid-column: 1 / -1; }
       .contact { flex-wrap: wrap; }
       .contact .button { flex: 0 1 auto; }
     }
@@ -363,6 +369,7 @@
         <span><strong>Powertech</strong><small>Eletrônicos</small></span>
       </a>
       <nav class="nav" aria-label="Categorias">
+        <a href="#unitv">UniTV</a>
         <a href="#tv-box">TV Box</a>
         <a href="#celulares">Celulares</a>
         <a href="#relogios">Relógios</a>
@@ -400,24 +407,38 @@
         <p>Escolha uma categoria e consulte a loja.</p>
       </div>
       <div class="products">
+        <article class="card" id="unitv">
+          <div class="card-media card-media-subscription" aria-hidden="true">
+            <svg viewBox="0 0 128 100" fill="none">
+              <rect x="9" y="9" width="110" height="70" rx="12" stroke="currentColor" stroke-width="3"/>
+              <path d="M57 30v28l23-14-23-14Z" fill="currentColor"/>
+              <path d="M43 91h42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Assinatura UniTV</h3>
+            <p>Consulte os planos e confirme com a loja se a assinatura funciona no seu aparelho.</p>
+            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Vi%20a%20assinatura%20UniTV%20na%20vitrine%20da%20Powertech.%20Quais%20planos%20est%C3%A3o%20dispon%C3%ADveis%20e%20quais%20s%C3%A3o%20os%20valores%3F">Consultar planos UniTV</a>
+          </div>
+        </article>
         <article class="card" id="tv-box">
           <div class="card-media card-media-box">
             <img src="https://s2-techtudo.glbimg.com/pIZSvgQGOFadDA8Of9W6Gw8x-P4%3D/0x41%3A1200x1142/1000x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2024/H/u/utuNAYSBuYPdi6QtTpDQ/btv-13.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
           </div>
           <div class="card-body">
-            <h3>TV Box</h3>
+            <h3>BTV B13</h3>
             <p>Consulte o BTV B13 e tire suas dúvidas sobre o aparelho.</p>
             <a href="https://wa.me/5512982202564?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20o%20valor%20e%20a%20disponibilidade%20do%20BTV%20B13.">Consultar BTV B13</a>
           </div>
         </article>
         <article class="card" id="celulares">
           <div class="card-media card-media-phone">
-            <img src="https://images.unsplash.com/photo-1665406514892-16dccc45aaf8?auto=format&amp;fit=crop&amp;w=760&amp;q=82" alt="" loading="lazy" referrerpolicy="no-referrer">
+            <img src="https://i05.appmifile.com/788_item_fr/08/01/2025/342d95611a0c75dc93d5cb5355606987.png?q=85&amp;thumb=1" alt="Foto ilustrativa de um celular Xiaomi Redmi" loading="lazy" referrerpolicy="no-referrer">
           </div>
           <div class="card-body">
-            <h3>Celulares</h3>
-            <p>Pergunte quais modelos, capacidades e cores estão disponíveis.</p>
-            <a href="https://wa.me/5512982202564?text=Ol%C3%A1%21%20Quais%20modelos%20de%20celular%20est%C3%A3o%20dispon%C3%ADveis%20na%20Powertech%3F">Consultar celulares</a>
+            <h3>Celulares Xiaomi</h3>
+            <p>Consulte os modelos Xiaomi, as capacidades e as cores disponíveis.</p>
+            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Quais%20celulares%20Xiaomi%20est%C3%A3o%20dispon%C3%ADveis%20na%20Powertech%20e%20quais%20s%C3%A3o%20os%20valores%3F">Consultar Xiaomi</a>
           </div>
         </article>
         <article class="card" id="relogios">
