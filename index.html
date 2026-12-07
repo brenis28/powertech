@@ -227,8 +227,7 @@
           <div class="card-body">
             <h3>POCO X8 Pro Max</h3>
             <p>Consulte os modelos, cores e capacidades disponíveis.</p>
-            <button type="button" class="product-trigger" id="open-poco">Ver fotos e detalhes</button>
-            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20o%20POCO%20X8%20Pro%20Max%20512%20GB.">Chamar no WhatsApp</a>
+            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20os%20celulares%20Poco%20dispon%C3%ADveis.">Consultar Poco</a>
           </div>
         </article>
         <article class="card" id="xiaomi">
@@ -270,20 +269,6 @@
       </a>
     </section>
   </main>
-  <dialog class="product-dialog" id="poco-dialog" aria-labelledby="poco-title">
-    <div class="dialog-inner">
-      <div class="dialog-header">
-        <h2 id="poco-title">POCO X8 Pro Max</h2>
-        <button type="button" class="dialog-close" aria-label="Fechar fotos">×</button>
-      </div>
-      <div class="dialog-gallery">
-        <img src="poco-produto.png" alt="POCO visto de frente e de trás" loading="lazy">
-        <img src="poco-foto.png" alt="Foto do aparelho POCO" loading="lazy">
-      </div>
-      <p class="dialog-copy">512 GB, 12 GB de RAM, versão global e bateria de 8.500 mAh.</p>
-      <a class="button button-primary" href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20o%20POCO%20X8%20Pro%20Max%20512%20GB.">Chamar no WhatsApp</a>
-    </div>
-  </dialog>
   <footer class="footer">
     <div class="wrap footer-inner">
       <p>Prévia da vitrine Powertech · Imagens ilustrativas</p>
@@ -292,13 +277,6 @@
   </footer>
 
   <script>
-    const pocoDialog = document.querySelector("#poco-dialog");
-    const pocoTrigger = document.querySelector("#open-poco");
-    if (typeof pocoDialog.showModal === "function") {
-      pocoTrigger.style.display = "inline-flex";
-      pocoTrigger.addEventListener("click", () => pocoDialog.showModal());
-      pocoDialog.querySelector(".dialog-close").addEventListener("click", () => pocoDialog.close());
-    }
     const filters = document.querySelector(".filters");
     const buttons = [...filters.querySelectorAll("button")];
     const cards = [...document.querySelectorAll(".products > article")];
@@ -330,6 +308,7 @@
   </script>
 </body>
 </html>
+
 
 
 
