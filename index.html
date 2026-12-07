@@ -83,8 +83,17 @@
     .card-media { position:relative; isolation:isolate; height: clamp(10rem, 17vw, 14rem); overflow: hidden; background: #e8e9f9; border-bottom: 1px solid var(--line); }
     .card-media img { width: 100%; height: 100%; object-fit: cover; }
     .card-media-box img, .card-media-phone img { padding: .9rem; object-fit: contain; mix-blend-mode: multiply; }
-    .card-media-phone { display: flex; }
-    .card-media-phone img { width: 50%; min-width: 0; }
+    .product-trigger { display: none; min-height: 3rem; padding: .6rem 1rem; border: 0; border-radius: .5rem; background: #343bb0; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .product-dialog { width: min(92vw, 42rem); max-height: 90dvh; padding: 0; border: 0; border-radius: 1rem; color: var(--ink); background: white; }
+    .product-dialog::backdrop { background: #080b1ec9; }
+    .dialog-inner { padding: clamp(1rem, 4vw, 2rem); }
+    .dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .dialog-header h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+    .dialog-close { min-width: 44px; min-height: 44px; border: 1px solid #aeb4cf; border-radius: .5rem; background: white; font: inherit; font-size: 1.4rem; cursor: pointer; }
+    .dialog-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1.25rem 0; }
+    .dialog-gallery img { width: 100%; height: clamp(12rem, 35vw, 22rem); object-fit: contain; background: #f1f2f9; border-radius: .6rem; }
+    .dialog-copy { margin-bottom: 1.25rem; line-height: 1.5; }
+    @media (max-width: 30rem) { .dialog-gallery img { height: 12rem; } }
     .card-media-watch img { object-position: center 48%; }
     .card-media-subscription { display: grid; place-items: center; color: var(--accent); background: radial-gradient(ellipse at 76% 91%, #383478, transparent 78%), var(--navy); }
     .card-media-subscription svg { width: 7rem; max-width: 55%; height: auto; }
@@ -212,14 +221,14 @@
         </article>
         <article class="card" id="celulares">
           <div class="card-media card-media-phone">
-            <img src="poco-foto.png" alt="Celular POCO, foto enviada pela loja" loading="lazy">
             <img src="poco-produto.png" alt="Celular POCO, vista frontal e traseira" loading="lazy">
             <span class="photo-fallback" hidden>Imagem indisponível</span>
           </div>
           <div class="card-body">
             <h3>POCO X8 Pro Max</h3>
             <p>512 GB, 12 GB de RAM, versão global e bateria de 8.500 mAh.</p>
-            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20o%20POCO%20X8%20Pro%20Max%20512%20GB.">Consultar POCO</a>
+            <button type="button" class="product-trigger" id="open-poco">Ver fotos e detalhes</button>
+            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20o%20POCO%20X8%20Pro%20Max%20512%20GB.">Chamar no WhatsApp</a>
           </div>
         </article>
         <article class="card" id="relogios">
@@ -243,6 +252,20 @@
       </a>
     </section>
   </main>
+  <dialog class="product-dialog" id="poco-dialog" aria-labelledby="poco-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="poco-title">POCO X8 Pro Max</h2>
+        <button type="button" class="dialog-close" aria-label="Fechar fotos">×</button>
+      </div>
+      <div class="dialog-gallery">
+        <img src="poco-produto.png" alt="POCO visto de frente e de trás" loading="lazy">
+        <img src="poco-foto.png" alt="Foto do aparelho POCO" loading="lazy">
+      </div>
+      <p class="dialog-copy">512 GB, 12 GB de RAM, versão global e bateria de 8.500 mAh.</p>
+      <a class="button button-primary" href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20o%20POCO%20X8%20Pro%20Max%20512%20GB.">Chamar no WhatsApp</a>
+    </div>
+  </dialog>
   <footer class="footer">
     <div class="wrap footer-inner">
       <p>Prévia da vitrine Powertech · Imagens ilustrativas</p>
@@ -251,6 +274,13 @@
   </footer>
 
   <script>
+    const pocoDialog = document.querySelector("#poco-dialog");
+    const pocoTrigger = document.querySelector("#open-poco");
+    if (typeof pocoDialog.showModal === "function") {
+      pocoTrigger.style.display = "inline-flex";
+      pocoTrigger.addEventListener("click", () => pocoDialog.showModal());
+      pocoDialog.querySelector(".dialog-close").addEventListener("click", () => pocoDialog.close());
+    }
     const filters = document.querySelector(".filters");
     const buttons = [...filters.querySelectorAll("button")];
     const cards = [...document.querySelectorAll(".products > article")];
@@ -273,7 +303,8 @@
     for (const image of document.images) {
       const hideUnavailable = () => {
         image.hidden = true;
-        image.parentElement.querySelector(".photo-fallback").hidden = false;
+        const fallback = image.parentElement.querySelector(".photo-fallback");
+        if (fallback) fallback.hidden = false;
       };
       image.addEventListener("error", hideUnavailable, { once: true });
       if (image.complete && !image.naturalWidth) hideUnavailable();
@@ -281,5 +312,6 @@
   </script>
 </body>
 </html>
+
 
 
