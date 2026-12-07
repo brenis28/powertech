@@ -83,6 +83,8 @@
     .card-media { position:relative; isolation:isolate; height: clamp(10rem, 17vw, 14rem); overflow: hidden; background: #e8e9f9; border-bottom: 1px solid var(--line); }
     .card-media img { width: 100%; height: 100%; object-fit: cover; }
     .card-media-box img, .card-media-phone img { padding: .9rem; object-fit: contain; mix-blend-mode: multiply; }
+    .card-media-phone { display: flex; }
+    .card-media-phone img { width: 50%; min-width: 0; }
     .card-media-watch img { object-position: center 48%; }
     .card-media-subscription { display: grid; place-items: center; color: var(--accent); background: radial-gradient(ellipse at 76% 91%, #383478, transparent 78%), var(--navy); }
     .card-media-subscription svg { width: 7rem; max-width: 55%; height: auto; }
@@ -180,7 +182,6 @@
       </div>
       <div class="filters" role="group" aria-label="Filtrar categorias" hidden>
         <button class="filter" type="button" data-category="all" aria-pressed="true">Todas</button>
-        <button class="filter" type="button" data-category="unitv" aria-pressed="false">UniTV</button>
         <button class="filter" type="button" data-category="tv-box" aria-pressed="false">TV Box</button>
         <button class="filter" type="button" data-category="celulares" aria-pressed="false">Celulares</button>
         <button class="filter" type="button" data-category="relogios" aria-pressed="false">Relógios</button>
@@ -211,13 +212,14 @@
         </article>
         <article class="card" id="celulares">
           <div class="card-media card-media-phone">
-            <img src="https://i05.appmifile.com/788_item_fr/08/01/2025/342d95611a0c75dc93d5cb5355606987.png?q=85&amp;thumb=1" alt="Foto ilustrativa de um celular Xiaomi Redmi" loading="lazy" referrerpolicy="no-referrer">
+            <img src="poco-foto.png" alt="Celular POCO, foto enviada pela loja" loading="lazy">
+            <img src="poco-produto.png" alt="Celular POCO, vista frontal e traseira" loading="lazy">
             <span class="photo-fallback" hidden>Imagem indisponível</span>
           </div>
           <div class="card-body">
-            <h3>Celulares Xiaomi</h3>
-            <p>Consulte os modelos Xiaomi, as capacidades e as cores disponíveis.</p>
-            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Quais%20celulares%20Xiaomi%20est%C3%A3o%20dispon%C3%ADveis%20na%20Powertech%20e%20quais%20s%C3%A3o%20os%20valores%3F">Consultar Xiaomi</a>
+            <h3>POCO X8 Pro Max</h3>
+            <p>512 GB, 12 GB de RAM, versão global e bateria de 8.500 mAh.</p>
+            <a href="https://wa.me/5512982202564?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20o%20POCO%20X8%20Pro%20Max%20512%20GB.">Consultar POCO</a>
           </div>
         </article>
         <article class="card" id="relogios">
@@ -262,7 +264,7 @@
         button.setAttribute("aria-pressed", String(button === selected));
       }
       for (const card of cards) {
-        card.hidden = category !== "all" && card.id !== category;
+        card.hidden = category !== "all" && card.id !== category && !(category === "tv-box" && card.id === "unitv");
       }
       status.textContent = category === "all" ? "Todas as categorias visíveis." : "Categoria visível: " + selected.textContent + ".";
     });
@@ -279,4 +281,5 @@
   </script>
 </body>
 </html>
+
 
